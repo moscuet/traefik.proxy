@@ -1,0 +1,15 @@
+http:
+  routers:
+    backend-router:
+      rule: "Host(`proxy.mrahmandev.com`)"
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+      service: backend-service
+
+  services:
+    backend-service:
+      loadBalancer:
+        servers:
+          - url: "https://backendcontainer.gentleglacier-4ee3d0c1.swedencentral.azurecontainerapps.io"
